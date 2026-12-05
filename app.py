@@ -17,7 +17,7 @@ ADMIN_ID = os.getenv("ADMIN_ID", "").strip()
 
 # Demo catalog is intentionally duplicated on the server. The browser never
 # decides prices or totals; the server calculates them from this allow-list.
-PRODUCTS = {'s09-shirt-01': {'name': 'Футболка плотный хлопок', 'category': 'Футболки', 'price': 690, 'sizes': ['S', 'M', 'L', 'XL'], 'colors': ['Молочный', 'Чёрный', 'Графит']}, 's09-hoodie-01': {'name': 'Худи свободного кроя', 'category': 'Худи', 'price': 1450, 'sizes': ['S', 'M', 'L', 'XL'], 'colors': ['Серый меланж', 'Чёрный', 'Песочный']}, 's09-pants-01': {'name': 'Брюки relaxed fit', 'category': 'Брюки', 'price': 1280, 'sizes': ['S', 'M', 'L', 'XL'], 'colors': ['Чёрный', 'Бежевый', 'Оливковый']}, 's09-shirt-02': {'name': 'Рубашка из хлопка', 'category': 'Рубашки', 'price': 1190, 'sizes': ['S', 'M', 'L', 'XL'], 'colors': ['Голубой', 'Белый', 'Полоска']}, 's09-jacket-01': {'name': 'Куртка лёгкая', 'category': 'Верхняя одежда', 'price': 2190, 'sizes': ['S', 'M', 'L', 'XL'], 'colors': ['Оливковый', 'Чёрный', 'Песочный']}, 's09-jeans-01': {'name': 'Джинсы прямого кроя', 'category': 'Джинсы', 'price': 1590, 'sizes': ['28', '29', '30', '31', '32', '33', '34'], 'colors': ['Синий деним', 'Чёрный']}, 's09-knit-01': {'name': 'Джемпер мягкой вязки', 'category': 'Трикотаж', 'price': 1390, 'sizes': ['S', 'M', 'L', 'XL'], 'colors': ['Кремовый', 'Коричневый', 'Графит']}, 's09-shorts-01': {'name': 'Шорты повседневные', 'category': 'Шорты', 'price': 790, 'sizes': ['S', 'M', 'L', 'XL'], 'colors': ['Бежевый', 'Чёрный', 'Оливковый']}}
+PRODUCTS = {'lp-my-t': {'name': 'My-T T-Shirt', 'category': 'Футболки', 'price': 490, 'sizes': ['36', '38', '40', '42', '44', '46', '48', '50', '52', '54'], 'colors': ['Optical White']}, 'lp-ice-crewneck': {'name': 'Crewneck Ice Wish®', 'category': 'Трикотаж', 'price': 1000, 'sizes': ['36', '38', '40', '42', '44', '46', '48', '50', '52'], 'colors': ['Winter Sand']}, 'lp-traveller-jacket': {'name': 'Windmate® Traveller Field Jacket', 'category': 'Верхняя одежда', 'price': 3200, 'sizes': ['36', '38', '40', '42', '44', '46', '48', '50', '52'], 'colors': ['Sand Shell']}, 'lp-classic-polo': {'name': 'Classic Polo Shirt Baby Cashmere', 'category': 'Трикотаж', 'price': 1800, 'sizes': ['36', '38', '40', '42', '44', '46', '48', '50', '52'], 'colors': ['White Snow']}}
 
 # Best-effort cooldown for a small private demo. Serverless instances may not
 # share memory, so this is not a substitute for a production rate limiter.
@@ -43,6 +43,11 @@ def product_page():
 @app.get("/cart.html")
 def cart_page():
     return send_from_directory("static", "cart.html")
+
+@app.get("/favorites.html")
+def favorites_page():
+    return send_from_directory("static", "favorites.html")
+
 
 @app.get("/checkout.html")
 def checkout_page():
@@ -129,8 +134,8 @@ def demo_order():
         lines.append(f"<b>Адрес:</b> {html.escape(address)}")
     lines.extend(["", "<b>Состав заказа:</b>"])
     for product, quantity, line_total, size, color in order_lines:
-        lines.append(f"• {html.escape(product['name'])} — {html.escape(size)}, {html.escape(color)} × {quantity} — {money(line_total)} TMT")
-    lines.extend(["", f"<b>Итого: {money(total)} TMT</b>"])
+        lines.append(f"• {html.escape(product['name'])} — {html.escape(size)}, {html.escape(color)} × {quantity} — {money(line_total)} EUR")
+    lines.extend(["", f"<b>Итого: {money(total)} EUR</b>"])
     if comment:
         lines.extend(["", f"<b>Комментарий:</b> {html.escape(comment)}"])
     lines.extend(["", "<i>Это демонстрационный заказ. Данные отправлены посетителем для показа работы системы.</i>"])
